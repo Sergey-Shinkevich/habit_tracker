@@ -2,7 +2,7 @@ from celery import shared_task
 from django.utils import timezone
 
 from habit.models import Habit
-from telegram_bot.services import send_telegram_message
+from habit.services import send_telegram_message
 
 
 @shared_task
