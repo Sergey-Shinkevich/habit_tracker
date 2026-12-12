@@ -11,7 +11,8 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+      start_period: 30s
 
   redis:
     image: redis:7-alpine
@@ -52,7 +53,9 @@ services:
 
   celery-beat:
     build: .
-    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
     env_file:
       - .env
     depends_on:
