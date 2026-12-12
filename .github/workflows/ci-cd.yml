@@ -51,7 +51,7 @@ jobs:
         run: |
           poetry config virtualenvs.create false
           poetry install --no-root
-          poetry install --only lint --no-root
+          pip install --no-cache-dir "flake8>=7.5.0,<8.0.0" "black>=26.10.1,<27.0.0" "isort>=9.0.2,<10.0.0"
 
       - name: Run linters
         run: |
