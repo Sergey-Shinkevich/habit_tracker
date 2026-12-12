@@ -85,3 +85,24 @@ jobs:
 
       - name: Build Docker Compose services
         run: docker compose build
+
+  deploy:
+    needs:
+      - lint-and-test
+      - build-images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/Course_Work_8'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            cd ${{ secrets.DEPLOY_PATH }}
+            git pull origin Course_Work_8
+            docker compose up -d --build
+            docker compose ps
