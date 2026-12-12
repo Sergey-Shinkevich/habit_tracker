@@ -50,7 +50,7 @@ jobs:
       - name: Install dependencies
         run: |
           poetry config virtualenvs.create false
-          poetry install --no-root
+          poetry install --group lint --no-root
 
       - name: Run linters
         run: |
